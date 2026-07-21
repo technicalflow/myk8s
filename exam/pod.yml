@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: mc-namespace
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: nginx
+  name: mcpod
+  namespace: mc-namespace
+spec:
+  nodeSelector:
+    kubernetes.io/hostname: k8sm1
+  containers:
+    - image: nginx:1-alpine
+      name: mv-pod-1
+      env:
+        - name: NODE_NAME
+          value: k8sm1
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "100m"
+        limits:
+          memory: "128Mi"
+          cpu: "200m"
+    - name: mc-pod-2
+      image: busybox:1
+      command: ["sh", "-c"]
+      args: ["while true; do date > /var/log/shared/date.log; sleep 1; done"]
+      volumeMounts:
+        - mountPath: /var/log/shared
+          name: vol1
+      resources:
+        requests:
+          memory: "32Mi"
+          cpu: "50m"
+        limits:
+          memory: "64Mi"
+          cpu: "100m"
+    - name: mc-pod-3
+      image: busybox:1
+      command: ["sh", "-c"]
+      args: ["while true; do cat /var/log/shared/date.log; sleep 1; done"]
+      volumeMounts:
+        - mountPath: /var/log/shared
+          name: vol1
+      resources:
+        requests:
+          memory: "32Mi"
+          cpu: "50m"
+        limits:
+          memory: "64Mi"
+          cpu: "100m"
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+  volumes:
+    - name: vol1
+      hostPath:
+        path: /tmp
+        type: Directory

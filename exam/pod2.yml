@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: nginx
+  name: mcpod2
+  namespace: mc-namespace
+spec:
+  nodeSelector:
+    kubernetes.io/hostname: k8snode1    
+  tolerations:
+    - effect: NoSchedule
+      operator: Exists
+  containers:
+  - image: nginx
+    name: mv-pod-2
+

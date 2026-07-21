@@ -1,0 +1,41 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    simpleinformation: "my fourth pod"
+  labels:
+    app: my4app
+  name: my-fourth-pod
+  namespace: default
+spec:
+  nodeSelector:
+    kubernetes.io/hostname: k8sm1
+  containers:
+    - env:
+      - name: port
+        value: "80"
+      image: nginx
+      imagePullPolicy: IfNotPresent
+      name: my-fourth-container
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "128Mi"
+        limits:
+          cpu: "500m"
+          memory: "256Mi"
+      ports:
+      - containerPort: 80
+        protocol: TCP
+      volumeMounts:
+      - mountPath: "/usr/share/nginx/html/index.html"
+        name: myvol
+        readOnly: false
+        subPath: "/opt/data/index.html"
+  volumes:
+    - name: myvol
+      persistentVolumeClaim:
+        claimName: myvolpv
+        readOnly: false
+  restartPolicy: Always
+

@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: simpleapprc
+  labels:
+    name: multiapprc
+    type: web
+
+spec:
+  template:
+    metadata:
+      name: multiapp
+      labels:
+        app: multiapp
+        type: web
+    spec:
+      containers:
+      - name: nginx-rc
+        image: nginx:latest
+  replicas: 10
+  selector:
+    matchLabels:
+      type: web

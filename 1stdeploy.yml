@@ -1,0 +1,46 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-first-deployment
+  namespace: default
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: my-first-app
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: my-first-app
+    spec:
+      terminationGracePeriodSeconds: 10
+      containers:
+      - name: my-first-deployment-container
+        image: nginx:1.20
+        imagePullPolicy: IfNotPresent
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "500m"
+#        volumeMounts:
+#        - name: storage
+#          mountPath: /usr/share/nginx/html
+        ports:
+        - containerPort: 80
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: DoNotSchedule
+        labelSelector:
+          matchLabels:
+            app: my-first-app
+#      volumes:
+#      - name: storage
+#        persistentVolumeClaim:
+#          claimName: nginx

@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/name: myapp
+    app.kubernetes.io/instance: myapp-prod
+    app.kubernetes.io/version: "1.0.0"
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/part-of: myplatform
+    app.kubernetes.io/managed-by: kubectl
+    run: svc100
+  name: messaging-service
+spec:
+  ports:
+    - port: 6379
+      protocol: TCP
+      targetPort: 6379
+  selector:
+    run: messaging
+  type: ClusterIP
+  externalName: redis.example.com
+  externalTrafficPolicy: Local

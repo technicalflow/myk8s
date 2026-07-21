@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: logging-deployment
+  name: logging-deployment
+  namespace: mc-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: logging-deployment
+  template:
+    metadata:
+      labels:
+        app: logging-deployment
+    spec:
+      containers:
+        - image: busybox
+          name: app-container
+          command: ["sh", "-c"]
+          args:
+            [
+              "while true; do echo 'Log entry' >> /var/log/app/app.log; sleep 1; done",
+            ]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
+          volumeMounts:
+            - mountPath: /var/log/app
+              name: vol1
+        - image: busybox
+          name: log-agent
+          command: ["sh", "-c"]
+          args: ["tail -f /var/log/app/app.log"]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          volumeMounts:
+            - mountPath: /var/log/app
+              name: vol1
+      volumes:
+        - name: vol1
+          emptyDir: {}

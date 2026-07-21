@@ -1,0 +1,9 @@
+# configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: mc-namespace
+data:
+  ENV: production
+  LOG_LEVEL: info

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: pvviewer
+  name: pvviewer
+  namespace: mc-namespace
+spec:
+  serviceAccountName: pvviewer
+  containers:
+  - image: redis
+    name: pvviewer
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always

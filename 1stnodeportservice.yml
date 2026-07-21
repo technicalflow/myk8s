@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: appservice
+  namespace: dp1
+spec:
+  # ipFamily: PreferredDualStack
+  type: NodePort
+  externalIPs:
+  - 192.168.50.121
+  ports:
+    - targetPort: 80
+      port: 80
+      protocol: TCP
+      nodePort: 30080
+  selector:
+    app: nginxpod
+    type: mid
+  
+  

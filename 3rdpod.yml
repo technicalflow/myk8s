@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    simpleinformation: "my third pod"
+  labels:
+    app: my3app
+  name: my-third-pod
+  namespace: default
+spec:
+  containers:
+    - env:
+      - name: port
+        value: "80"
+      image: traefik/whoami
+      imagePullPolicy: IfNotPresent
+      name: my-third-container
+      ports:
+      - containerPort: 80
+        protocol: TCP
+

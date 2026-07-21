@@ -1,2 +1,2 @@
 # myk8s
-My kubernetes repo :)
+My kubernetes repository containing simple resources for easier start
