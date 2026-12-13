@@ -11,12 +11,12 @@ spec:
   containers:
     - env:
       - name: port
-        value: "80"
-      image: nginx:latest
+        value: "8090"
+      image: techfellow/webappa:latest
       imagePullPolicy: IfNotPresent
-      name: my-second-container
+      name: my-second-pod
       ports:
-      - containerPort: 80
+      - containerPort: 8090
         protocol: TCP
   hostNetwork: true
-
+  dnsPolicy: ClusterFirstWithHostNet

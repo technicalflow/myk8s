@@ -12,7 +12,7 @@ spec:
       protocol: TCP
       nodePort: 30080
   selector:
-    app: my-first-app
-  sessionAffinity: None
+    run: snakegame
+  sessionAffinity: ClientIP
   # externalIPs:
-  #   - 192.168.50.121
+  #   - 192.168.50.131

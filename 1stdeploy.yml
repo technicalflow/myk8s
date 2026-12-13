@@ -1,6 +1,6 @@
 ---
 apiVersion: apps/v1
-kind: Deployment
+kind: Deployment # Need to be from big letter
 metadata:
   name: my-first-deployment
   namespace: default

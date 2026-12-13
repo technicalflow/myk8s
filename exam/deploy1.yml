@@ -18,15 +18,13 @@ spec:
         runAsNonRoot: true
         runAsUser: 1000
         fsGroup: 2000
-        allowPrivilegeEscalation: false
-        capabilities:
-          drop:
-            - ALL
-        readOnlyRootFilesystem: true
+        sysctls:
+          - name: net.ipv4.ip_unprivileged_port_start
+            value: "0"
       terminationGracePeriodSeconds: 10
       containers:
         - name: container1
-          image: nginx:latest
+          image: techfellow/webappa:latest
           imagePullPolicy: IfNotPresent
           envFrom:
             - configMapRef:
@@ -40,3 +38,19 @@ spec:
               cpu: "500m"
           ports:
             - containerPort: 80
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - name: cache
+              mountPath: /var/cache/nginx
+            - name: run
+              mountPath: /var/run
+      volumes:
+        - name: cache
+          emptyDir: {}
+        - name: run
+          emptyDir: {}
