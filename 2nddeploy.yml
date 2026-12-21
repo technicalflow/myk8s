@@ -1,0 +1,45 @@
+---
+apiVersion: apps/v1
+kind: Deployment # Need to be from big letter
+metadata:
+  name: my-first-deployment
+  namespace: dp1
+spec:
+  replicas: 12
+  selector:
+    matchLabels:
+      app: my-first-app
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: my-first-app
+    spec:
+      terminationGracePeriodSeconds: 10
+      containers:
+      - name: my-first-deployment-container
+        image: techfellow/httpdappa:latest
+        imagePullPolicy: IfNotPresent
+        resources:
+          requests:
+            cpu: "25m"
+          limits:
+            memory: "64Mi"
+            cpu: "50m"
+#        volumeMounts:
+#        - name: storage
+#          mountPath: /usr/share/nginx/html
+        ports:
+        - containerPort: 80
+      topologySpreadConstraints:
+      - maxSkew: 2
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app: my-first-app
+#      volumes:
+#      - name: storage
+#        persistentVolumeClaim:
+#          claimName: nginx
