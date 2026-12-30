@@ -1,0 +1,85 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dp1
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my1stdeploy
+  namespace: dp1
+spec:
+  replicas: 24
+  selector:
+    matchLabels:
+      app: my1stapp
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: my1stapp
+    spec:
+      terminationGracePeriodSeconds: 10
+      containers:
+      - name: my1stappcontainer
+        image: techfellow/httpdappa:latest
+        imagePullPolicy: IfNotPresent
+        resources:
+          requests:
+            cpu: "25m"
+          limits:
+            memory: "64Mi"
+            cpu: "50m"
+#        volumeMounts:
+#        - name: storage
+#          mountPath: /usr/share/nginx/html
+        ports:
+        - containerPort: 80
+      topologySpreadConstraints:
+      - maxSkew: 2
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app: my-first-app
+#      volumes:
+#      - name: storage
+#        persistentVolumeClaim:
+#          claimName: nginx
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: my1stdeploysvc
+  namespace: dp1
+spec:
+  # ipFamily: PreferredDualStack
+  type: ClusterIP
+  ports:
+    - targetPort: 80
+      port: 80
+  selector:
+    app: my1stapp
+  sessionAffinity: None
+  # externalIPs:
+  #   - 192.168.50.122
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: my1stdeployingress
+  namespace: dp1
+spec:
+  ingressClassName: traefik
+  rules:
+  - host: kubernetes.testing
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: my1stdeploysvc
+            port:
+              number: 80
